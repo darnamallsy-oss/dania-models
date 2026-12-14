@@ -1,0 +1,31 @@
+name: publish-weights
+# Run by the owner only (Actions → publish-weights → Run workflow). Downloads each file from its original source
+# at the pinned revision (SOURCES), refuses any file whose SHA256 differs (SHA256SUMS), then creates the release.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag
+        default: v1
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download from the original sources
+        run: |
+          mkdir dl
+          while read -r name url; do curl -fsSL --retry 3 -o "dl/$name" "$url"; done < SOURCES
+      - name: Verify every file against SHA256SUMS
+        run: cd dl && sha256sum -c ../SHA256SUMS && test "$(ls | wc -l)" = "$(wc -l < ../SHA256SUMS)"
+      - name: Create the release (a published release is never replaced)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "$TAG already exists: published files are not modified"; exit 1; fi
+          cp NOTICE SHA256SUMS dl/
+          gh release create "$TAG" dl/* --title "$TAG — model weights" \
+            --notes "Unchanged open-model weights for DANIA DESIGN STUDIO. Licences: LICENSES/ and NOTICE. Checksums: SHA256SUMS."

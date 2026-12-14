@@ -22,6 +22,10 @@ Public mirror of the open-model weights used by DANIA DESIGN STUDIO. Weights onl
 
 المجموع نحو 1.18GiB. النصوص الكاملة للرخص في `LICENSES/`، والإسناد والتعديلات في `NOTICE`.
 
+## النشر
+المالك فقط: Actions ← **publish-weights** ← Run workflow. السير ينزّل كل ملف من مصدره الأصلي بالمراجعة المثبتة (`SOURCES`)،
+ويرفض أي ملف تخالف بصمته `SHA256SUMS`، ولا يستبدل إصداراً منشوراً.
+
 ## التحقق
 ```bash
 sha256sum -c SHA256SUMS   # في مجلد الملفات المنزّلة

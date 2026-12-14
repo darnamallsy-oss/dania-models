@@ -7,7 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Git holds only docs, licences and checksums
         run: |
-          bad=$(git ls-files | grep -vxE 'README\.md|NOTICE|SHA256SUMS|CLAUDE\.md|PROJECT_STATUS\.md|CHANGELOG\.md|\.gitignore|LICENSES/[A-Za-z0-9.-]+\.txt|\.github/workflows/guard\.yml' || true)
+          bad=$(git ls-files | grep -vxE 'README\.md|NOTICE|SHA256SUMS|CLAUDE\.md|PROJECT_STATUS\.md|CHANGELOG\.md|\.gitignore|LICENSES/[A-Za-z0-9.-]+\.txt|SOURCES|\.github/workflows/(guard|publish)\.yml' || true)
           if [ -n "$bad" ]; then echo "Not allowed in this public repo:"; echo "$bad"; exit 1; fi
       - name: SHA256SUMS lists only weight files
         run: awk '{print $2}' SHA256SUMS | grep -vE '\.(onnx|onnx_data)$|^grounding-dino-tiny--tokenizer\.json$' && exit 1 || true
