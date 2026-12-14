@@ -1,0 +1,21 @@
+# weights live in GitHub Releases, never in Git; no images, fonts, logos, templates or private data here
+*.onnx
+*.onnx_data
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.gif
+*.svg
+*.pdf
+*.psd
+*.ai
+*.aep
+*.ttf
+*.otf
+*.woff
+*.woff2
+*.mp4
+*.zip
+*.json
+.env*
